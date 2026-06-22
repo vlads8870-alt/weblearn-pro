@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>WebLearn Pro</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#0f172a;
+    color:white;
+}
+
+header{
+    background:#111827;
+    padding:20px;
+    text-align:center;
+    font-size:32px;
+    font-weight:bold;
+    box-shadow:0 2px 10px rgba(0,0,0,.3);
+}
+
+.tabs{
+    display:flex;
+    background:#1e293b;
+    flex-wrap:wrap;
+}
+
+.tabs button{
+    flex:1;
+    min-width:120px;
+    padding:15px;
+    border:none;
+    background:#1e293b;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+    transition:.3s;
+}
+
+.tabs button:hover{
+    background:#334155;
+}
+
+.content{
+    display:none;
+    padding:20px;
+    max-width:1000px;
+    margin:auto;
+}
+
+.active{
+    display:block;
+}
+
+.card{
+    background:#1e293b;
+    padding:20px;
+    border-radius:12px;
+    margin-top:20px;
+    box-shadow:0 0 10px rgba(0,0,0,.3);
+}
+
+input:not([type="radio"]){
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    border-radius:8px;
+    background:#334155;
+    color:white;
+    font-size:16px;
+}
+
+input[type="radio"]{
+    width:auto;
+    margin-right:8px;
+}
+
+textarea{
+    width:100%;
+    height:180px;
+    background:#020617;
+    color:#00ff88;
+    border:none;
+    border-radius:10px;
+    padding:15px;
+    margin-top:10px;
+    font-family:monospace;
+}
+
+button.action{
+    background:#2563eb;
+    color:white;
+    padding:12px 20px;
+    border:none;
+    border-radius:8px;
+    margin-top:10px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button.action:hover{
+    background:#1d4ed8;
+}
+
+.lesson-btn{
+    width:100%;
+}
+
+progress{
+    width:100%;
+    height:30px;
+    margin-top:10px;
+}
+
+#certificate{
+    display:none;
+    text-align:center;
+    background:white;
+    color:black;
+    padding:30px;
+    border-radius:15px;
+    border:4px solid gold;
+}
+
+#timer{
+    margin-top:15px;
+}
+
+h2,h3{
+    margin-bottom:10px;
+}
+
+p{
+    line-height:1.6;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    WebLearn Pro
+</header>
+
+<div class="tabs">
+
+    <button onclick="openTab('home')">
+        Главная
+    </button>
+
+    <button onclick="openTab('lessons')">
+        Уроки
+    </button>
+
+    <button onclick="openTab('test')">
+        Тест
+    </button>
+
+    <button onclick="openTab('progressTab')">
+        Прогресс
+    </button>
+
+    <button onclick="openTab('certificateTab')">
+        Сертификат
+    </button>
+
+</div>
+
+<!-- ГЛАВНАЯ -->
+
+<div id="home" class="content active">
+
+    <div class="card">
+
+        <h2>Авторизация</h2>
+
+        <input
+        type="text"
+        id="username"
+        placeholder="Введите имя">
+
+        <button
+        class="action"
+        onclick="login()">
+            Войти
+        </button>
+
+        <h3 id="userText"></h3>
+
+    </div>
+
+    <div class="card">
+
+        <h2>О платформе</h2>
+
+        <p>
+            Данная система предназначена для обучения технологиям
+            создания сайтов и приложений. Пользователь может изучать
+            HTML, CSS и JavaScript, проходить тестирование и получать
+            сертификат после завершения обучения.
+        </p>
+
+    </div>
+
+</div>
+
+<!-- УРОКИ -->
+
+<div id="lessons" class="content">
+
+    <div class="card">
+
+        <h2>Выбор урока</h2>
+
+        <button
+        class="action lesson-btn"
+        onclick="showLesson('html')">
+            HTML
+        </button>
+
+        <button
+        class="action lesson-btn"
+        onclick="showLesson('css')">
+            CSS
+        </button>
+
+        <button
+        class="action lesson-btn"
+        onclick="showLesson('js')">
+            JavaScript
+        </button>
+
+    </div>
+
+    <div class="card">
+
+        <div id="lessonArea">
+
+            <h2>
+                Выберите урок
+            </h2>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ТЕСТ -->
+
+<div id="test" class="content">
+
+    <div class="card">
+
+        <h2>Тестирование</h2>
+
+        <p>
+            Какой язык отвечает за интерактивность сайта?
+        </p>
+
+        <br>
+
+        <label>
+            <input type="radio" name="quiz" value="HTML">
+            HTML
+        </label>
+
+        <br><br>
+
+        <label>
+            <input type="radio" name="quiz" value="CSS">
+            CSS
+        </label>
+
+        <br><br>
+
+        <label>
+            <input type="radio" name="quiz" value="JavaScript">
+            JavaScript
+        </label>
+
+        <br><br>
+
+        <button
+        class="action"
+        onclick="checkQuiz()">
+            Проверить
+        </button>
+
+        <h2 id="quizResult"></h2>
+
+    </div>
+
+</div>
+
+<!-- ПРОГРЕСС -->
+
+<div id="progressTab" class="content">
+
+    <div class="card">
+
+        <h2>Прогресс обучения</h2>
+
+        <progress
+        id="progress"
+        value="0"
+        max="100"></progress>
+
+        <h2 id="progressText">
+            0%
+        </h2>
+
+        <button
+        class="action"
+        onclick="resetProgress()">
+            Сбросить прогресс
+        </button>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Таймер обучения</h2>
+
+        <h1 id="timer">
+            00:00
+        </h1>
+
+    </div>
+
+</div>
+
+<!-- СЕРТИФИКАТ -->
+
+<div id="certificateTab" class="content">
+
+    <div id="certificate">
+
+        <h1>
+            СЕРТИФИКАТ
+        </h1>
+
+        <br>
+
+        <h2 id="certName"></h2>
+
+        <br>
+
+        <p>
+            успешно завершил обучение
+            на платформе WebLearn Pro
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+
+let progress =
+Number(localStorage.getItem("progress")) || 0;
+
+let completedLessons =
+JSON.parse(localStorage.getItem("completedLessons")) || [];
+
+let quizCompleted =
+localStorage.getItem("quizCompleted") === "true";
+
+/* ЗАГРУЗКА */
+
+window.onload = function(){
+
+    document.getElementById("progress").value =
+    progress;
+
+    document.getElementById("progressText").innerHTML =
+    progress + "%";
+
+    let savedUser =
+    localStorage.getItem("user");
+
+    if(savedUser){
+
+        document.getElementById("userText").innerHTML =
+        "Добро пожаловать, " + savedUser;
+
+    }
+
+    if(progress >= 100){
+
+        showCertificate();
+
+    }
+
+};
+
+/* ВКЛАДКИ */
+
+function openTab(tabId){
+
+    let tabs =
+    document.querySelectorAll(".content");
+
+    tabs.forEach(tab => {
+
+        tab.classList.remove("active");
+
+    });
+
+    document.getElementById(tabId)
+    .classList.add("active");
+
+}
+
+/* АВТОРИЗАЦИЯ */
+
+function login(){
+
+    let name =
+    document.getElementById("username")
+    .value
+    .trim();
+
+    if(name === ""){
+
+        alert("Введите имя");
+
+        return;
+
+    }
+
+    localStorage.setItem("user", name);
+
+    document.getElementById("userText")
+    .innerHTML =
+    "Добро пожаловать, " + name;
+
+    document.getElementById("username").value = "";
+
+}
+
+/* УРОКИ */
+
+function showLesson(type){
+
+    let area =
+    document.getElementById("lessonArea");
+
+    if(type === "html"){
+
+        area.innerHTML = `
+        <h2>HTML</h2>
+        <p>
+        HTML используется для создания структуры сайта.
+        Это каркас веб-страницы.
+        </p>
+
+        <textarea readonly>
+<h1>Заголовок</h1>
+<p>Текст сайта</p>
+        </textarea>
+        `;
+
+    }
+
+    if(type === "css"){
+
+        area.innerHTML = `
+        <h2>CSS</h2>
+        <p>
+        CSS отвечает за оформление сайта:
+        цвета, шрифты и расположение элементов.
+        </p>
+
+        <textarea readonly>
+body{
+   background:black;
+   color:white;
+}
+        </textarea>
+        `;
+
+    }
+
+    if(type === "js"){
+
+        area.innerHTML = `
+        <h2>JavaScript</h2>
+        <p>
+        JavaScript отвечает за интерактивность:
+        кнопки, формы и анимации.
+        </p>
+
+        <textarea readonly>
+alert("Hello");
+        </textarea>
+        `;
+
+    }
+
+    if(!completedLessons.includes(type)){
+
+        completedLessons.push(type);
+
+        localStorage.setItem(
+        "completedLessons",
+        JSON.stringify(completedLessons)
+        );
+
+        addProgress(20);
+
+    }
+
+}
+
+/* ТЕСТ */
+
+function checkQuiz(){
+
+    if(quizCompleted){
+
+        alert("Тест уже был пройден");
+
+        return;
+
+    }
+
+    let answers =
+    document.getElementsByName("quiz");
+
+    let selected = "";
+
+    for(let i = 0; i < answers.length; i++){
+
+        if(answers[i].checked){
+
+            selected =
+            answers[i].value;
+
+        }
+
+    }
+
+    if(selected === ""){
+
+        alert(
+        "Выберите вариант ответа"
+        );
+
+        return;
+
+    }
+
+    if(selected === "JavaScript"){
+
+        document.getElementById("quizResult")
+        .innerHTML =
+        "Верный ответ";
+
+        document.getElementById("quizResult")
+        .style.color =
+        "#22c55e";
+
+        quizCompleted = true;
+
+        localStorage.setItem(
+        "quizCompleted",
+        "true"
+        );
+
+        addProgress(40);
+
+    }else{
+
+        document.getElementById("quizResult")
+        .innerHTML =
+        "Неверный ответ";
+
+        document.getElementById("quizResult")
+        .style.color =
+        "red";
+
+    }
+
+}
+
+/* ПРОГРЕСС */
+
+function addProgress(value){
+
+    progress += value;
+
+    if(progress > 100){
+
+        progress = 100;
+
+    }
+
+    document.getElementById("progress")
+    .value =
+    progress;
+
+    document.getElementById("progressText")
+    .innerHTML =
+    progress + "%";
+
+    localStorage.setItem(
+    "progress",
+    progress
+    );
+
+    if(progress >= 100){
+
+        showCertificate();
+
+    }
+
+}
+
+/* СЕРТИФИКАТ */
+
+function showCertificate(){
+
+    let user =
+    localStorage.getItem("user");
+
+    if(!user){
+
+        return;
+
+    }
+
+    document.getElementById("certificate")
+    .style.display =
+    "block";
+
+    document.getElementById("certName")
+    .innerHTML =
+    user;
+
+}
+
+/* СБРОС */
+
+function resetProgress(){
+
+    if(confirm("Сбросить весь прогресс?")){
+
+        localStorage.removeItem("progress");
+        localStorage.removeItem("completedLessons");
+        localStorage.removeItem("quizCompleted");
+
+        location.reload();
+
+    }
+
+}
+
+/* ТАЙМЕР */
+
+let seconds = 0;
+
+setInterval(() => {
+
+    seconds++;
+
+    let mins =
+    Math.floor(seconds / 60);
+
+    let secs =
+    seconds % 60;
+
+    if(mins < 10){
+
+        mins = "0" + mins;
+
+    }
+
+    if(secs < 10){
+
+        secs = "0" + secs;
+
+    }
+
+    document.getElementById("timer")
+    .innerHTML =
+    mins + ":" + secs;
+
+}, 1000);
+
+</script>
+
+</body>
+</html>
